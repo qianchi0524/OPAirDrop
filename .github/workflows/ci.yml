@@ -97,3 +97,12 @@ jobs:
 
       - name: JVM unit tests (P1-24)
         run: cd android && ./gradlew testDebugUnitTest
+
+      - name: Upload built APK artifact (fork-only)
+        uses: actions/upload-artifact@v4
+        with:
+          name: opairdrop-debug-apk
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+            target/aarch64-linux-android/release/awdld
+          if-no-files-found: error
